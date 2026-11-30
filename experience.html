@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A page describing myself">
-    <title>Experience</title>
+    <meta name="description" content="Work experience of Joel Brendan Wommack on an interactive map: GIS, remote sensing, research and software roles from Arizona to Germany.">
+    <title>Experience | Joel Brendan Wommack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
     <link rel="stylesheet" href="css/site.css">
-<script src="js/site.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+    <script src="js/experience-map.js" defer></script>
 </head>
 <body class="experience-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -26,62 +29,99 @@
     </header>
 
     <main id="main">
-    <div class="experience-section">
-        <h1>Work Experience</h1>
-        <h2>Timeline</h2>
-    </div>
 
+        <!-- Background map. Pins are built from the .stop elements below. -->
+        <div id="journey-map" class="journey-map" role="region"
+             aria-label="Map of work locations. Use the pins to jump to a position, or just keep scrolling."></div>
 
-    <div class = "timeline">
+        <!--
+            HOW TO ADD A POSITION
+            Copy one <li class="stop"> block below and edit it. The map pin and the
+            fly-to are created from its data attributes:
+              data-lng / data-lat : longitude and latitude (the pin location)
+              data-zoom           : how close the map gets (3 = continent, 8 = region, 11 = city)
+            Order on the page = order on the map (newest first right now).
+        -->
+        <ol class="journey">
 
-        <div class="timeline-line"></div>
+            <!-- Intro -->
+            <li class="stop" data-overview>
+                <div class="stop-card stop-card--intro">
+                    <h1>My Experience, Mapped</h1>
+                    <p>Scroll down to follow the map from role to role.</p>
+                </div>
+            </li>
 
+            <li class="stop" id="grand-canyon-trust"
+                data-lng="-111.6513" data-lat="35.1983" data-zoom="7.5">
+                <article class="stop-card">
+                    <p class="stop-date">May 2026 – August 2026</p>
+                    <h2>GIS Intern</h2>
+                    <p class="stop-org">Grand Canyon Trust</p>
+                    <p class="stop-place">Flagstaff, Arizona</p>
+                    <p>Developed Python-based spatial analysis workflows, field data collection tools, and interactive GIS applications supporting conservation and land management across the Colorado Plateau, including a North Rim wildfire recovery mapping platform and a river temperature monitoring dashboard. I also built a Google Earth Engine JavaScript application to estimate reservoir evaporation using DEM, ERA5, and TerraClimate datasets, supporting environmental assessment of proposed pumped storage hydropower projects.</p>
+                    <a class="stop-link" href="gisportfolio.html#river-temp-dashboard">See the river temperature dashboard &rarr;</a>
+                </article>
+            </li>
 
-         <div class="checkpoint">
-                    <h2>VIMS Geospatial Data Analyst Intern</h2>
-                    <h3>May 2025 – Present</h3>
-                    <div>
-                        <p>I currently work in the Center for Coastal Resource Management at the Virginia Institute of Marine Science (VIMS) as a Geospatial Specialist. 
-            My projects include building a dashboard for the <a href="https://trapprogram.org/" target="_blank">National Trap Program</a> using Esri Experience Builder, processing and transforming 
-            spatial datasets with Python, and supporting workflows that integrate Survey123 and ArcGIS Online. This role has strengthened my 
-            ability to manage spatial data pipelines and design interactive, data-driven visualizations to support coastal resource management. </p>
-                    </div>
-        </div>
+            <li class="stop" id="vims"
+                data-lng="-76.5013" data-lat="37.2476" data-zoom="10">
+                <article class="stop-card">
+                    <p class="stop-date">May 2025 – May 2026</p>
+                    <h2>Geospatial Specialist</h2>
+                    <p class="stop-org">Virginia Institute of Marine Science (VIMS)</p>
+                    <p class="stop-place">Gloucester Point, Virginia</p>
+                    <p>I worked in the Center for Coastal Resource Management at the Virginia Institute of Marine Science as a Geospatial Specialist. My projects included building a dashboard for the <a href="https://trapprogram.org/" target="_blank" rel="noopener">National Trap Program</a> using Esri Experience Builder, processing and transforming spatial datasets with Python, and supporting workflows that integrate Survey123 and ArcGIS Online. This role strengthened my ability to manage spatial data pipelines and design interactive, data-driven visualizations to support coastal resource management.</p>
+                    <a class="stop-link" href="gisportfolio.html#trap-dashboard">See the TRAP dashboard &rarr;</a>
+                </article>
+            </li>
 
-        <div class="checkpoint">
-                    <h2>Herbarium Student Aide</h2>
-                    <h3>October 2024 – May 2025</h3>
-                    <div>
-                        <p>Two semesters of GIS work at the William and Mary Herbarium. Projects included developing an image database for storing plant images with associated coordinates, basic database management using IrisBG, and transfer of woody plant species locations from dated paper maps into a modern GIS to survey biodiversity loss on campus since the 1980s.</p>
-                    </div>
-        </div>
+            <li class="stop" id="herbarium"
+                data-lng="-76.7075" data-lat="37.2707" data-zoom="10">
+                <article class="stop-card">
+                    <p class="stop-date">October 2024 – December 2024</p>
+                    <h2>GIS Student Tech</h2>
+                    <p class="stop-org">William &amp; Mary Herbarium</p>
+                    <p class="stop-place">Williamsburg, Virginia</p>
+                    <p>GIS work at the William and Mary Herbarium. Projects included developing an image database for storing plant images with associated coordinates, basic database management using IrisBG, and transfer of woody plant species locations from dated paper maps into a modern GIS to survey biodiversity loss on campus since the 1980s.</p>
+                </article>
+            </li>
 
-        <div class="checkpoint">
-                    <h2>European Research Council Undergraduate Research Technician</h2>
-                    <h3>April 2024 – August 2024</h3>
-                    <div>
-                        <p>A summer position as an Undergraduate Research Technician exploring relations between climate change and rapid urbanization. Projects included developing an API to format and display geodata and relevant attributes from a server, and developing a website utilizing the Tornado web framework to display climate data. In this position I was able to apply and improve my technical skills in the context of working with a large database involving geodata. Another focus was integrating into a European research project and collaborating effectively with German employees.</p>
-                    </div>
-        </div>
+            <li class="stop" id="erc"
+                data-lng="7.8421" data-lat="47.9990" data-zoom="8.5">
+                <article class="stop-card">
+                    <p class="stop-date">April 2024 – August 2024</p>
+                    <h2>Undergraduate Research Technician</h2>
+                    <p class="stop-org">European Research Council – Urbisphere</p>
+                    <p class="stop-place">Freiburg, Germany</p>
+                    <p>A summer position exploring relations between climate change and rapid urbanization. Projects included developing an API to format and display geodata and relevant attributes from a server, and developing a website utilizing the Tornado web framework to display climate data. In this position I was able to apply and improve my technical skills in the context of working with a large database involving geodata. Another focus was integrating into a European research project and collaborating effectively with German employees.</p>
+                </article>
+            </li>
 
-        <div class="checkpoint">
-                    <h2>RMYC Conservation Corpsman</h2>
-                    <h3>May 2023 – August 2023</h3>
-                    <div>
-                        <p>This position entailed four months spent in the Rocky Mountains with a crew of 11 people working on a myriad of conservation projects. We worked with different land management agencies including the US Forest Service and Bureau of Land Management throughout the Rocky Mountains in remote backcountry locations within the beautiful states of Colorado, Utah, Montana, and Wyoming. Each project lasted between 1 and 4 weeks and ranged from trail construction to habitat rehabilitation. This experience involved spending every moment of every day in the wilderness and cemented in me a lifelong love of the natural world, along with a respect and fervor for the necessary conservation efforts to preserve it.</p>
-                    </div>
-        </div>
+            <!-- RMYC crews worked across CO, UT, MT and WY, so this stop zooms out to show the region -->
+            <li class="stop" id="rmyc"
+                data-lng="-106.8317" data-lat="40.4850" data-zoom="5.5">
+                <article class="stop-card">
+                    <p class="stop-date">May 2023 – August 2023</p>
+                    <h2>Conservation Corps Member</h2>
+                    <p class="stop-org">Rocky Mountain Youth Corps</p>
+                    <p class="stop-place">Steamboat Springs, Colorado</p>
+                    <p>This position entailed four months spent in the Rocky Mountains with a crew of 11 people working on a myriad of conservation projects. We worked with different land management agencies including the US Forest Service and Bureau of Land Management throughout the Rocky Mountains in remote backcountry locations within the beautiful states of Colorado, Utah, Montana, and Wyoming. Each project lasted between 1 and 4 weeks and ranged from trail construction to habitat rehabilitation. This experience involved spending every moment of every day in the wilderness and cemented in me a lifelong love of the natural world, along with a respect and fervor for the necessary conservation efforts to preserve it.</p>
+                </article>
+            </li>
 
-        <div class="checkpoint">
-                    <h2>Leidos Software Development Intern</h2>
-                    <h3>December 2022 – February 2023</h3>
-                    <div id="job3" class="job-details">
-                        <p>A winter break Software Development Internship. My role focused on unit testing and analysis for a ray tracing system developed with Java. This position allowed me to gain experience with the software development life cycle and working with a team of developers, as well as hands-on experience with git for project management.</p>
-                    </div>
-        </div>
+            <li class="stop" id="leidos"
+                data-lng="-77.3570" data-lat="38.9586" data-zoom="9">
+                <article class="stop-card">
+                    <p class="stop-date">December 2022 – February 2023</p>
+                    <h2>Software Development Intern</h2>
+                    <p class="stop-org">Leidos</p>
+                    <p class="stop-place">Reston, Virginia</p>
+                    <p>A winter break Software Development Internship. My role focused on unit testing and analysis for a ray tracing system developed with Java. This position allowed me to gain experience with the software development life cycle and working with a team of developers, as well as hands-on experience with git for project management.</p>
+                </article>
+            </li>
 
-    </div>
-
+        </ol>
     </main>
 
     <footer>
