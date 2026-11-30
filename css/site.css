@@ -88,7 +88,6 @@ a:hover { color: #ffffff; }
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .skip-link {
@@ -224,12 +223,11 @@ footer p { margin: 0; }
 .experience-page { background-image: url("../images/Background3.jpg"); background-position: 50% 45%; }
 .about-page      { background-image: url("../images/Background5.jpg"); }
 .contact-page    { background-image: url("../images/Background6.jpg"); background-position: center 78%; }
-.work-page       { background-image: url("../images/Background7.jpg"); background-size: cover; background-position: 30% 45%; background-attachment: fixed; }
 /* .home-page image is chosen at random by the script in index.html */
 
 /* Fixed backgrounds are janky on iOS, so fall back to scroll there */
 @supports (-webkit-touch-callout: none) {
-  .home-page, .experience-page, .about-page, .contact-page, .work-page {
+  .home-page, .experience-page, .about-page, .contact-page {
     background-attachment: scroll;
   }
 }
@@ -476,11 +474,16 @@ footer p { margin: 0; }
 .close-resume {
   position: absolute;
   top: 8px;
-  right: 16px;
+  right: 12px;
+  z-index: 1;
+  padding: 0 8px;
+  font-family: inherit;
   font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
+  line-height: 1.2;
   color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 /* ---------- 12. Portfolio ---------- */
@@ -731,12 +734,16 @@ footer p { margin: 0; }
 
 .close-modal {
   position: absolute;
-  top: 24px;
-  right: 36px;
+  top: 16px;
+  right: 28px;
+  padding: 0 10px;
+  font-family: inherit;
   font-size: 40px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2;
   color: #ffffff;
+  background: none;
+  border: none;
   cursor: pointer;
 }
 .close-modal:hover { color: var(--accent); }

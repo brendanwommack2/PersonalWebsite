@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Joel Brendan Wommack's personal website and portfolio">
     <title>Joel Brendan Wommack | Portfolio</title>
-    <link rel="stylesheet" href="css/style1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
 </head>
 <body class="home-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation with Black Background -->
     <header class="navbar">
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="gisportfolio.html">Portfolio</a></li>
                 <li><a href="experience.html">Experience</a></li>
@@ -22,7 +27,7 @@
     </header>
 
     <!-- Hero Section -->
-    <main>
+    <main id="main">
         <section id="home" class="hero center-text">
             <h1>Joel Brendan Wommack</h1>
             <p>Geospatial Data Sciences | Ecosystem Science and Management</p>
@@ -31,37 +36,15 @@
             <!-- Spacer -->
             <div class="spacer"></div>
 
-            <h>All background photos taken by me!</h>
+            <p class="photo-credit">All background photos taken by me!</p>
         </section>
     </main>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Joel Brendan Wommack</p>
+        <p>&copy; <span data-year>2026</span> Joel Brendan Wommack</p>
     </footer>
 
-    <!-- RANDOM BACKGROUND SCRIPT -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const images = [
-                'Background1.jpg',
-                'Background4.jpg',
-                'lake.jpg',
-                'TrollWalking.jpeg',
-                'DolomiteView.jpeg',
-                'DolomiteValley.jpeg',
-                'FloweringTree.jpeg'
-            ];
-
-            const randomIndex = Math.floor(Math.random() * images.length);
-            const chosenImage = `images/homeImages/${images[randomIndex]}`;
-
-            const homePage = document.querySelector('.home-page');
-            if (homePage) {
-                homePage.style.backgroundImage = `url('${chosenImage}')`;
-            }
-        });
-    </script>
 
 
 
