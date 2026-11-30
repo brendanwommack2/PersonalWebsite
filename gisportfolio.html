@@ -31,14 +31,15 @@
   <main id="main">
     <section class="hero">
       <h1>Portfolio</h1>
-      <p>This portfolio presents a selection of GIS and remote sensing projects centered on spatial data analysis, map design, and visualization. The work includes academic, professional, and independent projects that apply programming and geospatial methods to analyze environmental change, generate maps, and communicate patterns through clear, data-driven visualizations. </p>
+      <p>GIS, remote sensing, and web mapping projects from my academic, professional, and independent work.</p>
     </section>
 
     <nav class="project-nav">
   <ul>
+    <li><a href="#earthquake-explorer">Earthquake Explorer</a></li>
+    <li><a href="#river-temp-dashboard">River Temp Dashboard</a></li>
     <li><a href="#peatlands">Remote Classification</a></li>
     <li><a href="#trap-dashboard">TRAP Dashboard</a></li>
-    <li><a href="#river-temp-dashboard">River Temp Dashboard</a></li>
     <li><a href="#map-series">Automated Map Series</a></li>
     <li><a href="#habitat-suitability">Geospatial Analysis</a></li>
     <li><a href="#cartographic-gallery">More!</a></li>
@@ -47,6 +48,59 @@
 
 
     <section class="layout-grid">
+
+
+      <!-- Earthquake Explorer (TypeScript + React + ArcGIS Maps SDK for JavaScript) -->
+        <section class="dashboard-embed full-width" id="earthquake-explorer">
+          <h2><strong>Earthquake Explorer: Interactive Web Map</strong></h2>
+          <p>
+            This personal project is a web map of recent earthquakes, built with TypeScript, React, and the
+            ArcGIS Maps SDK for JavaScript, reflecting my ability to create custom web mapping applications in code.
+            It loads the live USGS M2.5+ earthquake feed directly in the browser, with no backend. Each quake
+            is sized by magnitude and colored by depth, and you can filter by minimum magnitude and time range
+            (1 hour, 24 hours, or 7 days) with a live count of the quakes shown.
+          </p>
+          <a class="dashboard-preview-link" href="https://brendanwommack2.github.io/EarthquakeExplorer/" target="_blank" rel="noopener" aria-label="Open Earthquake Explorer in a new tab">
+            <div class="dashboard-preview">
+              <img src="images/screenshots/earthquake-explorer.png" alt="Earthquake Explorer map of the Pacific region with magnitude and time filters and a depth and magnitude legend" class="dashboard-preview-img">
+              <span class="dashboard-preview-badge">Open interactive app ↗</span>
+            </div>
+          </a>
+          <p>
+            Filter state lives in React and drives a single layer filter on the map. Cartography is handled in
+            code with size and color visual variables, and GitHub Actions type-checks, builds, and deploys the
+            app to GitHub Pages. Data from the
+            <a href="https://earthquake.usgs.gov/earthquakes/feed/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>.
+            <strong>Source Code:</strong>
+            <a href="https://github.com/brendanwommack2/EarthquakeExplorer" target="_blank" rel="noopener">View project on GitHub</a>
+          </p>
+        </section>
+
+
+
+      <!-- Grand Canyon Trust River Temperature Dashboard -->
+        <section class="dashboard-embed full-width" id="river-temp-dashboard">
+          <h2><strong>Colorado River Temperature Interactive Dashboard</strong></h2>
+          <p>
+            As a GIS Intern with the Grand Canyon Trust, I built this dashboard
+            using Observable Framework to track daily water temperature of the Colorado River at river
+            mile 15 in Grand Canyon National Park. The
+            dashboard visualizes current and historical temperature trends against the 59.9°F
+            "cool-mix" threshold, which triggers targeted cold-water releases from Glen Canyon Dam to
+            help suppress nonnative fish and protect native species like the humpback chub.
+          </p>
+          <a class="dashboard-preview-link" href="https://grandcanyontrust.github.io/river-temp-dashboard/" target="_blank" rel="noopener" aria-label="Open the Colorado River Temperature Dashboard in a new tab">
+            <div class="dashboard-preview">
+              <img src="layouts/RiverDashboard/dashboard.jpg" alt="Colorado River Temperature Dashboard preview" class="dashboard-preview-img">
+              <span class="dashboard-preview-badge">Open interactive dashboard ↗</span>
+            </div>
+          </a>
+          <p>
+            Data from <a href="https://waterdata.usgs.gov/monitoring-location/USGS-09380000" target="_blank">USGS Gage 09380000</a>,
+            temperature estimates based on the Dibble et al. (2020) thermal model. Built for the Grand Canyon Trust.
+          </p>
+        </section>
+
 
 
       <section class="layout-item full-width" id="peatlands">
@@ -168,17 +222,20 @@
 
       <!-- ArcGIS Experience Dashboard -->
         <section class="dashboard-embed full-width" id="trap-dashboard">
-          <h2><strong>National Trap Program Dashboard (In Progress)</strong></h2>
+          <h2><strong>National Trap Program Dashboard (Built with Experience Builder)</strong></h2>
           <p>
-            I am currently developing this interactive dashboard from scratch for the National Fishing Trap, Removal, Assessment, and Prevention (TRAP) Program as my first independent project while working at the Virginia Institute of Marine Science (VIMS). 
-            Built in ArcGIS Experience Builder, it visualizes nationwide efforts to detect and remove derelict fishing traps, specifically abandoned or lost cage-style gear that threaten marine species and habitats. 
+            I developed this interactive dashboard from scratch for the National Fishing Trap, Removal, Assessment, and Prevention (TRAP) Program as my first independent project while working at the Virginia Institute of Marine Science (VIMS). 
+            While I am proud of the outcome, I felt severely limited by the use of Experience Builder in development.
+
+            The dashboard visualizes nationwide efforts to detect and remove derelict fishing traps, specifically abandoned or lost cage-style gear that threaten marine species and habitats. 
             The dashboard integrates cleaned and standardized Survey123 data to display trap removal locations, types of gear recovered, and the target species protected through these initiatives. 
           </p>
-          <div class="dashboard-frame">
-            <iframe
-              src="https://experience.arcgis.com/experience/9f8fd99e3d3e44b6b009a167b2893d18"
-              allowfullscreen title="National Trap Program dashboard" loading="lazy"></iframe>
-          </div>
+          <a class="dashboard-preview-link" href="https://experience.arcgis.com/experience/9f8fd99e3d3e44b6b009a167b2893d18" target="_blank" rel="noopener" aria-label="Open the National Trap Program dashboard in a new tab">
+            <div class="dashboard-preview">
+              <img src="images/screenshots/trap-dashboard.png" alt="National Trap Program dashboard showing Caribbean spiny lobster trap removal locations in the Florida Keys, with a species information panel" class="dashboard-preview-img">
+              <span class="dashboard-preview-badge">Open interactive dashboard ↗</span>
+            </div>
+          </a>
           <p>
           <strong>View on the TRAP Program Site:</strong>
           <a href="https://www.trapprogram.org/" target="_blank">
@@ -187,31 +244,6 @@
         </p>
 
 
-        </section>
-
-
-
-      <!-- Grand Canyon Trust River Temperature Dashboard -->
-        <section class="dashboard-embed full-width" id="river-temp-dashboard">
-          <h2><strong>Colorado River Temperature Interactive Dashboard</strong></h2>
-          <p>
-            As a GIS Intern with the Grand Canyon Trust, I built this dashboard
-            using Observable Framework to track daily water temperature of the Colorado River at river
-            mile 15 in Grand Canyon National Park. The
-            dashboard visualizes current and historical temperature trends against the 59.9°F
-            "cool-mix" threshold, which triggers targeted cold-water releases from Glen Canyon Dam to
-            help suppress nonnative fish and protect native species like the humpback chub.
-          </p>
-          <a class="dashboard-preview-link" href="https://grandcanyontrust.github.io/river-temp-dashboard/" target="_blank" rel="noopener" aria-label="Open the Colorado River Temperature Dashboard in a new tab">
-            <div class="dashboard-preview">
-              <img src="layouts/RiverDashboard/dashboard.jpg" alt="Colorado River Temperature Dashboard preview" class="dashboard-preview-img">
-              <span class="dashboard-preview-badge">Open interactive dashboard ↗</span>
-            </div>
-          </a>
-          <p>
-            Data from <a href="https://waterdata.usgs.gov/monitoring-location/USGS-09380000" target="_blank">USGS Gage 09380000</a>,
-            temperature estimates based on the Dibble et al. (2020) thermal model. Built for the Grand Canyon Trust.
-          </p>
         </section>
 
 

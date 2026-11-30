@@ -541,6 +541,9 @@ footer p { margin: 0; }
 /* ---------- 12. Portfolio ---------- */
 .gis-portfolio-page { background-color: var(--bg); }
 
+/* Zoom the whole portfolio page out a little (like browser zoom at 90%) */
+html:has(.gis-portfolio-page) { zoom: 0.9; }
+
 .gis-portfolio-page .hero {
   padding: 3rem 1.5rem;
   text-align: center;
