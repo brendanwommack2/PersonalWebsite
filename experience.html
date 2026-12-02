@@ -47,22 +47,74 @@
             <!-- Intro -->
             <li class="stop" data-overview>
                 <div class="stop-card stop-card--intro">
-                    <h1>My Experience, Mapped</h1>
-                    <p>Scroll down to follow the map from role to role.</p>
+                    <h1>Layers of Experience</h1>
+                    <p>Scroll down to explore my development as a geospatial professional!</p>
                 </div>
             </li>
 
             <li class="stop" id="grand-canyon-trust"
-                data-lng="-111.6513" data-lat="35.1983" data-zoom="7.5">
+                data-lng="-111.6513" data-lat="35.1983" data-zoom="7.5" data-extent="layers">
                 <article class="stop-card">
                     <p class="stop-date">May 2026 – August 2026</p>
                     <h2>GIS Intern</h2>
                     <p class="stop-org">Grand Canyon Trust</p>
                     <p class="stop-place">Flagstaff, Arizona</p>
-                    <p>Developed geospatial tools and analytical workflows to advance the Grand Canyon Trust's mission of protecting the Grand Canyon and Colorado Plateau. Built field data collection systems and mapping applications to support North Rim wildfire recovery and restoration efforts, and developed interactive visualizations to communicate Colorado River temperature trends and regional water challenges. Created a Google Earth Engine application to model reservoir evaporative losses using terrain and climate datasets, providing insights to inform conservation efforts and environmental assessments of proposed pumped storage hydropower projects.</p>
+                    <p>Developed geospatial tools and analytical workflows to advance the Grand Canyon Trust's mission of protecting the Grand Canyon and Colorado Plateau. Built field data collection systems and mapping applications to support
+                  
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-north-rim" aria-pressed="false"
+                        style="--c:#fb923c" data-src="data/gct-north-rim.geojson">North Rim wildfire recovery and restoration efforts</span>,
+                    and developed interactive visualizations to communicate
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-river" aria-pressed="false"
+                        style="--c:#38bdf8" data-src="data/gct-river.geojson">Colorado River temperature trends</span>
+                    and regional water challenges. Created a
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-plateau" aria-pressed="false"
+                        style="--c:#f472b6" data-src="data/gct-colorado-plateau.geojson" data-fill="0.1">Google Earth Engine application to model reservoir evaporative losses</span>
+                    using terrain and climate datasets, providing insights to inform conservation efforts and environmental assessments of proposed pumped storage hydropower projects.</p>
+
+                    <p class="impact-hint">Select a highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-north-rim" style="--c:#fb923c" hidden>
+                        <p><strong>Dragon Bravo Fire recovery</strong><br>Developed offline field maps and Survey123 data collection tools to support volunteer-led restoration efforts following the Dragon Bravo Fire on the North Rim of the Grand Canyon. Integrated National Park Service and U.S. Forest Service road data to help volunteers navigate remote backcountry areas, document downed fence removal, and coordinate post-wildfire recovery work.</p>
+                    </div>
+                    <div class="impact-blurb" id="blurb-river" style="--c:#38bdf8" hidden>
+                        <p><strong>Colorado River temperature monitoring</strong><br>Developed an interactive dashboard to monitor daily Colorado River temperatures at River Mile 15 in Grand Canyon National Park. Visualizing historical trends and temperatures relative to cool-mix flow thresholds. The tool helps communicate warming river conditions and the importance of protecting native fish, including the endangered humpback chub, from nonnative species such as smallmouth bass.</p>
+                    </div>
+                    <div class="impact-blurb" id="blurb-plateau" style="--c:#f472b6" hidden>
+                        <p><strong>Potential reservoir evaporation</strong><br>Developed a Google Earth Engine application using JavaScript to estimate annual water loss from proposed reservoir footprints across the Colorado Plateau. Integrating terrain and climate datasets, the tool provides estimates of evaporative losses to help assess the potential water costs of proposed pumped storage hydropower projects in an already water-stressed region.</p>
+                    </div>
+
                     <a class="stop-link" href="gisportfolio.html#river-temp-dashboard">See the river temperature dashboard &rarr;</a>
                 </article>
             </li>
+
+
+            <li class="stop" id="umich"
+                data-lng="-72.4861" data-lat="-51.7236" data-zoom="6"
+                data-extent="-77,-56,-65,-47">
+                <article class="stop-card">
+                    <p class="stop-date">May 2026 (field work)</p>
+                    <h2>Master's Project: Peatland Classification</h2>
+                    <p class="stop-org">Fundación Planeta Agua</p>
+                    <p class="stop-place">Seno Obstrucción, Southern Patagonia, Chile</p>
+                    <p>The Seno Obstrucción region contains forest peatland systems that are important for carbon storage, hydrology and biodiversity, yet they remain underrepresented in national inventories and conservation planning. As part of my Master's degree at the University of Michigan, I joined an interdisciplinary team partnered with the nonprofit Fundación Planeta Agua to tackle this issue. Combining fieldwork with multisensor remote sensing, I developed classification workflows to map the
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-peat" aria-pressed="false"
+                        style="--c:#ec4899" data-tiles="data/patagonia-peat2/{z}/{x}/{y}.png"
+                        data-bounds="-72.68,-52.63,-71.30,-51.86" data-maxzoom="12">current extent of peatlands</span>
+                    in the region and divide them by their distinguishing features. The results were then compared with existing limited inventories to support conservation decisions in an area facing growing development pressure.</p>
+
+                    <p class="impact-hint">Select the highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-peat" style="--c:#ec4899" hidden>
+                        <p><strong>Peatland extent in Seno Obstrucción</strong><br>A classification of the peatlands in the Seno Obstrucción area, separated into sphagnum and sedge dominated peatlands. These layers give local stakeholders spatially explicit data to inform land-use and conservation planning, in an area where few such resources exist.</p>
+                        <p class="blurb-method"><strong>Methods</strong><br>Built a multisensor classification workflow, integrating seasonal Sentinel-1 radar composites, Sentinel-2 optical bands and DEM-derived terrain metrics. The resulting geospatial data products were validated against field observations.</p>
+                        <ul class="swatches">
+                            <li><i style="background:#ff1fa8"></i>Sphagnum peat</li>
+                            <li><i style="background:#7a1f8a"></i>Sedge peat</li>
+                        </ul>
+                    </div>
+                </article>
+            </li>
+
 
             <li class="stop" id="vims"
                 data-lng="-76.5013" data-lat="37.2476" data-zoom="10">
@@ -71,7 +123,33 @@
                     <h2>Geospatial Specialist</h2>
                     <p class="stop-org">Virginia Institute of Marine Science (VIMS)</p>
                     <p class="stop-place">Gloucester Point, Virginia</p>
-                    <p>Worked within the Center for Coastal Resources Management (CCRM) at the Virginia Institute of Marine Science to support science-based coastal resource management through geospatial data and application development. Developed an interactive dashboard for the Nationwide Derelict Fishing Trap Removal, Assessment, and Prevention (TRAP) Program, visualizing removal efforts and communicating the program's progress toward reducing the ecological impacts of abandoned fishing gear. Maintained and processed shoreline datasets spanning Virginia's Chesapeake Bay coastline and river systems, and developed Python-based data workflows and ArcGIS Online applications to support coastal research, monitoring, and informed resource management.</p>
+                    <p>Worked within the Center for Coastal Resources Management (CCRM) at the Virginia Institute of Marine Science to support science-based coastal resource management through geospatial data and application development. Developed an interactive dashboard for the
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-trap" aria-pressed="false"
+                        style="--c:#a78bfa" data-src="data/TRAP-program-points.geojson"
+                        data-color-by="Species"
+                        data-colors='{"American lobster":"#ef4444","Blue crab":"#3b82f6","Stone crab":"#111111","Caribbean spiny lobster":"#facc15","Pacific spiny lobster":"#f472b6","Dungeness crab":"#22c55e"}'>Nationwide Derelict Fishing Trap Removal, Assessment, and Prevention (TRAP) Program</span>,
+                    visualizing removal efforts and communicating the program's progress toward reducing the ecological impacts of abandoned fishing gear. Maintained and processed
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-chesapeake" aria-pressed="false"
+                        style="--c:#2dd4bf" data-src="data/chesapeake.geojson" data-fill="0.1">shoreline datasets spanning Virginia's Chesapeake Bay coastline and river systems</span>,
+                    and developed Python-based data workflows and ArcGIS Online applications to support coastal research, monitoring, and informed resource management.</p>
+
+                    <p class="impact-hint">Select a highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-trap" style="--c:#a78bfa" hidden>
+                        <p><strong>Derelict trap removal across the U.S.</strong><br>Built an interactive dashboard for the national TRAP Program, mapping where abandoned fishing traps have been removed. Each point is colored by target species.</p>
+                        <ul class="swatches">
+                            <li><i style="background:#ef4444"></i>American lobster</li>
+                            <li><i style="background:#3b82f6"></i>Blue crab</li>
+                            <li><i style="background:#111111"></i>Stone crab</li>
+                            <li><i style="background:#facc15"></i>Caribbean spiny lobster</li>
+                            <li><i style="background:#f472b6"></i>Pacific spiny lobster</li>
+                            <li><i style="background:#22c55e"></i>Dungeness crab</li>
+                        </ul>
+                    </div>
+                    <div class="impact-blurb" id="blurb-chesapeake" style="--c:#2dd4bf" hidden>
+                        <p><strong>Chesapeake Bay shoreline data</strong><br>Maintained and processed shoreline datasets covering Virginia's Chesapeake Bay coastline and tidal river systems, supporting coastal research, monitoring and resource management.</p>
+                    </div>
+
                     <a class="stop-link" href="gisportfolio.html#trap-dashboard">See the TRAP dashboard &rarr;</a>
                 </article>
             </li>

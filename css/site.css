@@ -38,6 +38,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Matches the look of browser zoom at 80% on desktop; phones keep normal size */
+@media (min-width: 769px) {
+  html { font-size: 80%; }
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -459,8 +464,92 @@ footer p { margin: 0; }
 .pin:hover .pin-label,
 .pin:focus-visible .pin-label { opacity: 1; }
 
+/* Hide every job pin while a highlighted phrase is selected.
+   Works from the is-pinned class (no JS change needed); hide-pins is kept as a backup. */
+.experience-page:has(.impact.is-pinned) .pin,
+.journey-map.hide-pins .pin,
+.journey-map.hide-pins .pin * {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  animation: none !important;
+}
+
 /* Keep the map credit visible below the sticky navbar on phones */
 .journey-map .maplibregl-ctrl-top-right { margin-top: var(--nav-h); }
+
+/* Impact Items */
+
+/* Highlighted project phrases (color comes from --c, same variable the map layer uses) */
+.impact {
+  color: var(--c);
+  font-weight: 700;
+  padding: 0.05em 0.3em;
+  border-bottom: 2px solid var(--c);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.impact:hover,
+.impact:focus-visible {
+  background: color-mix(in srgb, var(--c) 32%, transparent);
+}
+.impact.is-pinned {
+  background: var(--c);
+  color: #0b0e14;
+}
+
+.impact-hint {
+  margin: -0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.impact-blurb {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  border-left: 4px solid var(--c);
+  border-radius: 8px;
+  animation: blurb-in 0.3s ease;
+}
+.impact-blurb[hidden] { display: none; }
+.impact-blurb p { margin: 0; }
+.impact-blurb strong { color: var(--c); }
+
+.impact-blurb .swatches {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.95rem;
+}
+.swatches li {
+  display: flex;
+  align-items: center;
+}
+.swatches i {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+@keyframes blurb-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
 
 /* ---------- 11. Contact ---------- */
 #contact {
@@ -829,16 +918,36 @@ html:has(.gis-portfolio-page) { zoom: 0.9; }
 }
 
 @media (max-width: 768px) {
-  body { font-size: 1rem; }
+  html { font-size: 87.5%; }   /* 14px base on phones */
+  body { font-size: 1rem; line-height: 1.5; }
 
-  /* Experience: cards sit at the bottom so the map stays visible above them */
-  .stop { align-items: flex-end; padding: 1.25rem 0; }
+  /* Extra empty space above each card keeps the map visible and the previous card off-screen */
+  .stop {
+    align-items: flex-end;
+    min-height: 125vh;
+    min-height: 125svh;
+    padding: 0 0 1rem;
+  }
+
   .stop-card {
     width: calc(100% - 1.5rem);
     margin: 0 auto;
-    padding: 1.25rem;
+    padding: 1rem 1.1rem;
+    max-height: 46vh;
+    max-height: 46svh;        /* card never covers more than the bottom ~half */
+    overflow-y: auto;         /* long text scrolls inside the card */
+    -webkit-overflow-scrolling: touch;
   }
-  .stop-card h2 { font-size: 1.3rem; }
+  .stop-card h2 { font-size: 1.2rem; }
+  .stop-card p { margin-bottom: 0.7em; }
+  .stop-place { margin-bottom: 0.6rem; }
+  .impact-blurb { margin: 0.75rem 0; padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+
+  /* Pin labels would sit on top of the card, so hide them on phones */
+  .pin-label { display: none; }
+
+  /* Smaller, tucked-away map credit */
+  .journey-map .maplibregl-ctrl-attrib { font-size: 10px; }
 
   /* Navbar: tighter links that wrap */
   .navbar ul { gap: 0.1rem 1.1rem; padding: 0.4rem 0.75rem; }
