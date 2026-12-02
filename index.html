@@ -3,54 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Joel Brendan Wommack's personal website and portfolio">
-    <title>Joel Brendan Wommack | Portfolio</title>
+    <meta name="description" content="Joel Brendan Wommack, geospatial professional. An interactive map of GIS, remote sensing, research and software roles from Arizona to Germany.">
+    <title>Joel Brendan Wommack | Geospatial Professional</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
     <link rel="stylesheet" href="css/site.css">
-<script src="js/site.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+    <script src="js/experience-map.js" defer></script>
 </head>
-<body class="home-page">
+<body class="experience-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Navigation with Black Background -->
     <header class="navbar">
         <nav>
             <ul>
                 <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="gisportfolio.html">Portfolio</a></li>
-                <li><a href="experience.html">Experience</a></li>
                 <li><a href="contact.html">Contact Me</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <main id="main">
-        <section id="home" class="hero center-text">
-            <h1>Joel Brendan Wommack</h1>
-            <p>Geospatial Professional </p>
+
+        <!-- Background map. Pins are built from the .stop elements below. -->
+        <div id="journey-map" class="journey-map" role="region"
+             aria-label="Map of work locations. Use the pins to jump to a position, or just keep scrolling."></div>
+
+        <!--
+            HOW TO ADD A POSITION
+            Copy one <li class="stop"> block below and edit it. The map pin and the
+            fly-to are created from its data attributes:
+              data-lng / data-lat : longitude and latitude (the pin location)
+              data-zoom           : how close the map gets (3 = continent, 8 = region, 11 = city)
+            Order on the page = order on the map (newest first right now).
+        -->
+        <ol class="journey">
+
+            <!-- Intro -->
+            <li class="stop" data-overview>
+                <div class="stop-card stop-card--intro">
+                    <h1>Joel Brendan Wommack</h1>
+                    <p class="intro-role">Geospatial Professional</p>
+                    <p>Scroll down to explore my development as a geospatial professional!</p>
+                </div>
+            </li>
+
+            <li class="stop" id="grand-canyon-trust"
+                data-lng="-111.6513" data-lat="35.1983" data-zoom="7.5" data-extent="layers">
+                <article class="stop-card">
+                    <p class="stop-date">May 2026 – August 2026</p>
+                    <h2>GIS Intern</h2>
+                    <p class="stop-org">Grand Canyon Trust</p>
+                    <p class="stop-place">Flagstaff, Arizona</p>
+                    <p>Developed geospatial tools and analytical workflows to advance the Grand Canyon Trust's mission of protecting the Grand Canyon and Colorado Plateau. Built field data collection systems and mapping applications to support
+                  
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-north-rim" aria-pressed="false"
+                        style="--c:#fb923c" data-src="data/gct-north-rim.geojson">North Rim wildfire recovery and restoration efforts</span>,
+                    and developed interactive visualizations to communicate
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-river" aria-pressed="false"
+                        style="--c:#38bdf8" data-src="data/gct-river.geojson">Colorado River temperature trends</span>
+                    and regional water challenges. Created a
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-plateau" aria-pressed="false"
+                        style="--c:#f472b6" data-src="data/gct-colorado-plateau.geojson" data-fill="0.1">Google Earth Engine application to model reservoir evaporative losses</span>
+                    using terrain and climate datasets, providing insights to inform conservation efforts and environmental assessments of proposed pumped storage hydropower projects.</p>
+
+                    <p class="impact-hint">Select a highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-north-rim" style="--c:#fb923c" hidden>
+                        <p><strong>Dragon Bravo Fire recovery</strong><br>Developed offline field maps and Survey123 data collection tools to support volunteer-led restoration efforts following the Dragon Bravo Fire on the North Rim of the Grand Canyon. Integrated National Park Service and U.S. Forest Service road data to help volunteers navigate remote backcountry areas, document downed fence removal, and coordinate post-wildfire recovery work.</p>
+                    </div>
+                    <div class="impact-blurb" id="blurb-river" style="--c:#38bdf8" hidden>
+                        <p><strong>Colorado River temperature monitoring</strong><br>Developed an interactive dashboard to monitor daily Colorado River temperatures at River Mile 15 in Grand Canyon National Park. Visualizing historical trends and temperatures relative to cool-mix flow thresholds. The tool helps communicate warming river conditions and the importance of protecting native fish, including the endangered humpback chub, from nonnative species such as smallmouth bass.</p>
+                    </div>
+                    <div class="impact-blurb" id="blurb-plateau" style="--c:#f472b6" hidden>
+                        <p><strong>Potential reservoir evaporation</strong><br>Developed a Google Earth Engine application using JavaScript to estimate annual water loss from proposed reservoir footprints across the Colorado Plateau. Integrating terrain and climate datasets, the tool provides estimates of evaporative losses to help assess the potential water costs of proposed pumped storage hydropower projects in an already water-stressed region.</p>
+                    </div>
+
+                    <a class="stop-link" href="gisportfolio.html#river-temp-dashboard">See the river temperature dashboard &rarr;</a>
+                </article>
+            </li>
 
 
-            <!-- Spacer -->
-            <div class="spacer"></div>
+            <li class="stop" id="umich"
+                data-lng="-72.4861" data-lat="-51.7236" data-zoom="6"
+                data-extent="-77,-56,-65,-47">
+                <article class="stop-card">
+                    <p class="stop-date">May 2026 (field work)</p>
+                    <h2>Master's Project: Peatland Classification</h2>
+                    <p class="stop-org">Fundación Planeta Agua</p>
+                    <p class="stop-place">Seno Obstrucción, Southern Patagonia, Chile</p>
+                    <p>The Seno Obstrucción region contains forest peatland systems that are important for carbon storage, hydrology and biodiversity, yet they remain underrepresented in national inventories and conservation planning. As part of my Master's degree at the University of Michigan, I joined an interdisciplinary team partnered with the nonprofit Fundación Planeta Agua to tackle this issue. Combining fieldwork with multisensor remote sensing, I developed classification workflows to map the
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-peat" aria-pressed="false"
+                        style="--c:#ec4899" data-tiles="data/patagonia-peat2/{z}/{x}/{y}.png"
+                        data-bounds="-72.68,-52.63,-71.30,-51.86" data-maxzoom="12">current extent of peatlands</span>
+                    in the region and divide them by their distinguishing features. The results were then compared with existing limited inventories to support conservation decisions in an area facing growing development pressure.</p>
 
-        </section>
+                    <p class="impact-hint">Select the highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-peat" style="--c:#ec4899" hidden>
+                        <p><strong>Peatland extent in Seno Obstrucción</strong><br>A classification of the peatlands in the Seno Obstrucción area, separated into sphagnum and sedge dominated peatlands. These layers give local stakeholders spatially explicit data to inform land-use and conservation planning, in an area where few such resources exist.</p>
+                        <p class="blurb-method"><strong>Methods</strong><br>Built a multisensor classification workflow, integrating seasonal Sentinel-1 radar composites, Sentinel-2 optical bands and DEM-derived terrain metrics. The resulting geospatial data products were validated against field observations.</p>
+                        <ul class="swatches">
+                            <li><i style="background:#ff1fa8"></i>Sphagnum peat</li>
+                            <li><i style="background:#7a1f8a"></i>Sedge peat</li>
+                        </ul>
+                    </div>
+                </article>
+            </li>
+
+
+            <li class="stop" id="vims"
+                data-lng="-76.5013" data-lat="37.2476" data-zoom="10">
+                <article class="stop-card">
+                    <p class="stop-date">May 2025 – May 2026</p>
+                    <h2>Geospatial Specialist</h2>
+                    <p class="stop-org">Virginia Institute of Marine Science (VIMS)</p>
+                    <p class="stop-place">Gloucester Point, Virginia</p>
+                    <p>Worked within the Center for Coastal Resources Management (CCRM) at the Virginia Institute of Marine Science to support science-based coastal resource management through geospatial data and application development. Developed an interactive dashboard for the
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-trap" aria-pressed="false"
+                        style="--c:#a78bfa" data-src="data/TRAP-program-points.geojson"
+                        data-color-by="Species"
+                        data-colors='{"American lobster":"#ef4444","Blue crab":"#3b82f6","Stone crab":"#111111","Caribbean spiny lobster":"#facc15","Pacific spiny lobster":"#f472b6","Dungeness crab":"#22c55e"}'>Nationwide Derelict Fishing Trap Removal, Assessment, and Prevention (TRAP) Program</span>,
+                    visualizing removal efforts and communicating the program's progress toward reducing the ecological impacts of abandoned fishing gear. Maintained and processed
+                    <span class="impact" role="button" tabindex="0" aria-controls="blurb-chesapeake" aria-pressed="false"
+                        style="--c:#2dd4bf" data-src="data/chesapeake.geojson" data-fill="0.1">shoreline datasets spanning Virginia's Chesapeake Bay coastline and river systems</span>,
+                    and developed Python-based data workflows and ArcGIS Online applications to support coastal research, monitoring, and informed resource management.</p>
+
+                    <p class="impact-hint">Select a highlighted phrase to see it on the map.</p>
+
+                    <div class="impact-blurb" id="blurb-trap" style="--c:#a78bfa" hidden>
+                        <p><strong>Derelict trap removal across the U.S.</strong><br>Built an interactive dashboard for the national TRAP Program, mapping where abandoned fishing traps have been removed. Each point is colored by target species.</p>
+                        <ul class="swatches">
+                            <li><i style="background:#ef4444"></i>American lobster</li>
+                            <li><i style="background:#3b82f6"></i>Blue crab</li>
+                            <li><i style="background:#111111"></i>Stone crab</li>
+                            <li><i style="background:#facc15"></i>Caribbean spiny lobster</li>
+                            <li><i style="background:#f472b6"></i>Pacific spiny lobster</li>
+                            <li><i style="background:#22c55e"></i>Dungeness crab</li>
+                        </ul>
+                    </div>
+                    <div class="impact-blurb" id="blurb-chesapeake" style="--c:#2dd4bf" hidden>
+                        <p><strong>Chesapeake Bay shoreline data</strong><br>Maintained and processed shoreline datasets covering Virginia's Chesapeake Bay coastline and tidal river systems, supporting coastal research, monitoring and resource management.</p>
+                    </div>
+
+                    <a class="stop-link" href="gisportfolio.html#trap-dashboard">See the TRAP dashboard &rarr;</a>
+                </article>
+            </li>
+
+            <li class="stop" id="herbarium"
+                data-lng="-76.7075" data-lat="37.2707" data-zoom="10">
+                <article class="stop-card">
+                    <p class="stop-date">October 2024 – December 2024</p>
+                    <h2>GIS Student Tech</h2>
+                    <p class="stop-org">William &amp; Mary Herbarium</p>
+                    <p class="stop-place">Williamsburg, Virginia</p>
+                    <p>GIS work at the William and Mary Herbarium. Georeferenced historical maps and digitized woody plant species locations into modern GIS datasets, enabling analysis of changes in campus biodiversity since the 1980s. Also developed an image database linking plant photographs with geographic coordinates and maintained botanical records using IrisBG to support specimen documentation and biodiversity research.</p>
+                </article>
+            </li>
+
+            <li class="stop" id="erc"
+                data-lng="7.8421" data-lat="47.9990" data-zoom="8.5">
+                <article class="stop-card">
+                    <p class="stop-date">April 2024 – August 2024</p>
+                    <h2>Undergraduate Research Technician</h2>
+                    <p class="stop-org">European Research Council – Urbisphere</p>
+                    <p class="stop-place">Freiburg, Germany</p>
+                    <p>A summer position exploring relations between climate change and rapid urbanization. Projects included developing an API to format and display geodata and relevant attributes from a server, and developing a website utilizing the Tornado web framework to display climate data. In this position I was able to apply and improve my technical skills in the context of working with a large database involving geodata. Another focus was integrating into a European research project and collaborating effectively with German employees.</p>
+                </article>
+            </li>
+
+            <!-- RMYC crews worked across CO, UT, MT and WY, so this stop zooms out to show the region -->
+            <li class="stop" id="rmyc"
+                data-lng="-106.8317" data-lat="40.4850" data-zoom="5.5">
+                <article class="stop-card">
+                    <p class="stop-date">May 2023 – August 2023</p>
+                    <h2>Conservation Corps Member</h2>
+                    <p class="stop-org">Rocky Mountain Youth Corps</p>
+                    <p class="stop-place">Steamboat Springs, Colorado</p>
+                    <p>Spent four months working on hands-on conservation and public lands stewardship projects throughout the Rocky Mountains as part of an 11-person conservation crew. Partnered with federal land management agencies, including the U.S. Forest Service and Bureau of Land Management, to complete trail construction, habitat restoration, and natural resource management projects in remote backcountry locations across Colorado, Utah, Montana, and Wyoming. Gained firsthand experience in collaborative land stewardship and developed a lasting commitment to protecting public lands and the ecosystems they support.</p>
+                </article>
+            </li>
+
+            <li class="stop" id="leidos"
+                data-lng="-77.3570" data-lat="38.9586" data-zoom="9">
+                <article class="stop-card">
+                    <p class="stop-date">December 2022 – February 2023</p>
+                    <h2>Software Development Intern</h2>
+                    <p class="stop-org">Leidos</p>
+                    <p class="stop-place">Reston, Virginia</p>
+                    <p>A winter break Software Development Internship. My role focused on unit testing and analysis for a ray tracing system developed with Java. This position allowed me to gain experience with the software development life cycle and working with a team of developers, as well as hands-on experience with git for project management.</p>
+                </article>
+            </li>
+
+        </ol>
     </main>
 
-    <!-- Footer -->
     <footer>
         <p>&copy; <span data-year>2026</span> Joel Brendan Wommack</p>
     </footer>
-
-
-
-
-
-
-
-
 
 </body>
 </html>

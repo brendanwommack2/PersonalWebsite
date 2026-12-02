@@ -633,6 +633,12 @@ footer p { margin: 0; }
 /* Zoom the whole portfolio page out a little (like browser zoom at 90%) */
 html:has(.gis-portfolio-page) { zoom: 0.9; }
 
+/* Cancel the portfolio page's 90% zoom for the navbar so it matches the other pages */
+.gis-portfolio-page .navbar { zoom: 1.1111; }
+
+/* The project jump-nav sticks below the navbar, so scale its offset to match */
+.gis-portfolio-page .project-nav { top: calc(var(--nav-h) / 0.9); }
+
 .gis-portfolio-page .hero {
   padding: 3rem 1.5rem;
   text-align: center;
@@ -981,4 +987,12 @@ html:has(.gis-portfolio-page) { zoom: 0.9; }
 @media (max-width: 480px) {
   .home-page .hero { min-height: calc(100vh - 5.5rem); }
   .legend { gap: 10px 16px; }
+}
+/* Home intro card (the Experience map is now the home page) */
+.stop-card--intro .intro-role {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent);
 }
