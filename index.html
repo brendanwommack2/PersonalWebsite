@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Phones (same 768px breakpoint as site.css) get the simple landing page instead of the map.
+         Runs first so the map scripts never load on mobile. -->
+    <script>
+        if (window.matchMedia("(max-width: 768px)").matches) {
+            window.location.replace("welcome.html");
+        }
+    </script>
     <meta name="description" content="Joel Brendan Wommack, geospatial professional. An interactive map of GIS, remote sensing, research and software roles from Arizona to Germany.">
     <title>Joel Brendan Wommack | Geospatial Professional</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
