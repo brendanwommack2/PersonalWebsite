@@ -12,6 +12,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
+<style>
+/* Peatlands section: figures are 10% smaller than the standard image grid and centered.
+   (Safe to move into css/site.css if you prefer.) */
+.peat-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+}
+.peat-stack figure { width: 45%; }          /* the standard two-column image is ~50% wide */
+.peat-pair { width: 90%; margin: 1.25rem auto 0; }   /* standard grid, 10% narrower */
+.peat-legend { margin: 0.9rem auto 0; text-align: center; }
+.peat-legend h4 { margin: 0 0 0.5rem; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); }
+.peat-legend .legend { justify-content: center; margin-top: 0; gap: 0.5rem 1.25rem; }
+.peat-section > h3 { margin-top: 2rem; }
+@media (max-width: 700px) {
+  .peat-stack figure { width: 90%; }
+}
+</style>
 </head>
 
 <body class="gis-portfolio-page">
@@ -55,7 +75,7 @@
           <p>
             This personal project is a web map of recent earthquakes, built with TypeScript, React, and the
             ArcGIS Maps SDK for JavaScript, reflecting my ability to create custom web mapping applications in code.
-            It loads the live USGS M2.5+ earthquake feed directly in the browser, with no backend. Each quake
+            It loads the live USGS M2.5+ earthquake feed directly in the browser. Each quake
             is sized by magnitude and colored by depth, and you can filter by minimum magnitude and time range
             (1 hour, 24 hours, or 7 days) with a live count of the quakes shown.
           </p>
@@ -70,11 +90,12 @@
             code with size and color visual variables, and GitHub Actions type-checks, builds, and deploys the
             app to GitHub Pages. Data from the
             <a href="https://earthquake.usgs.gov/earthquakes/feed/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>.
+          </p>
+          <p>
             <strong>Source Code:</strong>
             <a href="https://github.com/brendanwommack2/EarthquakeExplorer" target="_blank" rel="noopener">View project on GitHub</a>
           </p>
         </section>
-
 
 
       <!-- Grand Canyon Trust River Temperature Dashboard -->
@@ -102,35 +123,90 @@
 
 
 
-      <section class="layout-item full-width" id="peatlands">
+      <section class="layout-item full-width peat-section" id="peatlands">
 
         <h2><strong>Peatlands in Transition: Remote Sensing Classification</strong></h2>
 
         <p>
-          This project applies remote sensing and machine learning techniques in
-          Google Earth Engine (GEE) to classify wetlands and surrounding land cover in
-          Southern Patagonia, Chile. The work represents Phase I of my Master’s research
-          at the University of Michigan School for Environment and Sustainability and
-          establishes a baseline land cover map for a remote, cloud-prone region with
-          limited ground data.
+          The Seno Obstrucción region of Southern Patagonia, Chile contains forest peatland
+          systems that are important for carbon storage, hydrology and biodiversity, yet they
+          remain underrepresented in national inventories and conservation planning. For my
+          Master's project at the University of Michigan School for Environment and
+          Sustainability, I joined an interdisciplinary team partnered with the nonprofit
+          Fundación Planeta Agua to help close that gap. Combining fieldwork with multisensor
+          remote sensing, I developed classification workflows to map the current extent of
+          peatlands in the region and separate them by their distinguishing features.
         </p>
 
-        <!-- PRIMARY VISUALS -->
-        <div class="map-series-grid">
+        <!-- FINAL RESULT: imagery above classification -->
+        <div class="map-series-grid peat-stack">
           <figure>
-            <img src="images/screenshots/NIF_Website.png" alt="Sentinel-2 False Color Composite">
-            <figcaption>Sentinel-2 False Color Composite (SWIR–NIR–Red)</figcaption>
+            <img src="images/screenshots/worldImagery.png" alt="Satellite imagery of the Seno Obstrucción study area in Southern Patagonia">
+            <figcaption>Satellite imagery of the study area</figcaption>
           </figure>
 
           <figure>
-            <img src="images/screenshots/Classification_Website.png" alt="Supervised Land Cover Classification">
-            <figcaption><strong>Final Supervised Random Forest Classification</strong></figcaption>
+            <img src="images/screenshots/Final_Classification_Peat.png" alt="Final peatland classification of Seno Obstrucción, Southern Patagonia, showing sphagnum and sedge peatlands">
+            <figcaption>Final supervised classification of sphagnum and sedge peatlands</figcaption>
+            <div class="peat-legend">
+              <div class="legend">
+            <div class="legend-item">
+              <span class="legend-color" style="background-color:#8400a8;"></span>
+              <span>Sphagnum peatland</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color:#ff00c5;"></span>
+              <span>Sedge peatland</span>
+            </div>
+              </div>
+            </div>
           </figure>
         </div>
 
-        <!-- LEGEND -->
-        <div class="legend-container">
-          <h4>Land Cover Legend</h4>
+        <p style="margin-top: 1.5rem;">
+          The supervised classification gives local stakeholders spatially explicit data to inform land-use
+          and conservation planning in an area where few such resources exist. Results were
+          compared with existing limited inventories to support conservation decisions in a
+          region facing growing development pressure.
+        </p>
+
+        <!-- METHODOLOGY -->
+        <h3>Methodology</h3>
+        <ul>
+          <li><strong>Multisensor inputs:</strong> Seasonal Sentinel-1 radar composites, Sentinel-2 optical bands, and DEM-derived terrain metrics</li>
+          <li><strong>Classification approach:</strong> Supervised classification using labeled reference data to separate sphagnum and sedge peatlands</li>
+          <li><strong>Fieldwork:</strong> Field observations collected in Seno Obstrucción in May 2026</li>
+          <li><strong>Validation:</strong> Resulting geospatial data products validated against field observations and compared with existing peatland inventories</li>
+        </ul>
+
+        <!-- PHASE I -->
+        <h3>Earlier Iteration: Baseline Land Cover Classification</h3>
+
+        <p>
+          Before the multisensor workflow, I built a baseline land cover map in Google Earth
+          Engine (GEE) for this region with limited ground data, using
+          Sentinel-2 imagery alone. Initial pixel-based K-Means clustering revealed broad
+          spectral patterns but produced noisy, fragmented outputs. Object-based segmentation
+          using SNIC improved spatial coherence, but proved computationally expensive and still
+          could not delineate forests from wetlands. A supervised Random Forest classifier
+          produced the most ecologically meaningful and spatially consistent results, and set
+          the foundation for the final work above.
+        </p>
+
+        <div class="map-series-grid peat-pair">
+          <figure>
+            <img src="images/screenshots/NIF_Website.png" alt="Sentinel-2 False Color Composite">
+            <figcaption>Sentinel-2 false color composite (SWIR–NIR–Red)</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/screenshots/Classification_Website.png" alt="Phase I supervised land cover classification">
+            <figcaption>Phase I supervised Random Forest land cover classification</figcaption>
+          </figure>
+        </div>
+
+        <div class="peat-legend">
+          <h4>Phase I land cover legend</h4>
           <div class="legend">
             <div class="legend-item">
               <span class="legend-color" style="background-color:#67a9cf;"></span>
@@ -151,75 +227,18 @@
           </div>
         </div>
 
-        <!-- METHODOLOGY -->
-        <h3>Methodology</h3>
-        <ul>
+        <ul style="margin-top: 1.5rem;">
           <li><strong>Data:</strong> Sentinel-2 Surface Reflectance (Oct 2023 – Feb 2024)</li>
           <li><strong>Pre-processing:</strong> Cloud and shadow masking using the Scene Classification Layer (SCL)</li>
           <li><strong>Feature Engineering:</strong> NDVI, NDMI, EVI, Tasseled Cap Wetness, and normalized slope</li>
           <li><strong>Models Tested:</strong> K-Means clustering, SNIC object-based segmentation, and Random Forest classification</li>
         </ul>
 
-        <!-- PROGRESSION SECTION -->
-        <h3>Model Development & Iteration</h3>
-
-        <p>
-          The final supervised classification (above) was the result of iterative experimentation.
-          Initial pixel-based K-Means clustering revealed broad spectral patterns but
-          produced noisy, fragmented outputs. Object-based segmentation using SNIC
-          improved spatial coherence by grouping spectrally similar pixels into landscape
-          objects, but proved computationally expensive and still could not delineate forests from wetlands. Ultimately, a supervised Random Forest classifier produced the most
-          ecologically meaningful and spatially consistent results.
-        </p>
-
-        <div class="map-series-grid progression-grid">
-
-        <div class="progression-item">
-          <img src="images/screenshots/Initial_kmeans_messy.png" alt="Initial KMeans Messy">
-          <p class="progression-caption">Initial K-Means – 9 (Unsmoothed)</p>
-        </div>
-
-        <div class="progression-item">
-          <img src="images/screenshots/kmeans_4.png" alt="KMeans 4 Clusters">
-          <p class="progression-caption">K-Means – 4 Clusters</p>
-        </div>
-
-        <div class="progression-item">
-          <img src="images/screenshots/kmeans_5.png" alt="KMeans 5 Clusters">
-          <p class="progression-caption">K-Means – 5 Clusters</p>
-        </div>
-
-        <div class="progression-item">
-          <img src="images/screenshots/SNIC_4.png" alt="SNIC 4 Clusters">
-          <p class="progression-caption">SNIC Object-Based – 4 Clusters</p>
-        </div>
-
-        <div class="progression-item">
-          <img src="images/screenshots/SNIC_5.png" alt="SNIC 5 Clusters">
-          <p class="progression-caption">SNIC Object-Based – 5 Clusters</p>
-        </div>
-
-      </div>
-
-
-        <!-- GITHUB -->
-        <p>
-          <strong>Source Code:</strong>
-          <a href="https://github.com/brendanwommack2/Land-Classification-Seno-Obstruccion-" target="_blank">
-            View project on GitHub
-          </a>
-        </p>
-
       </section>
 
 
 
-
-
-      
-
-
-      <!-- ArcGIS Experience Dashboard -->
+<!-- ArcGIS Experience Dashboard -->
         <section class="dashboard-embed full-width" id="trap-dashboard">
           <h2><strong>National Trap Program Dashboard (Built with Experience Builder)</strong></h2>
           <p>
